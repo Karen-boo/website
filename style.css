@@ -1,0 +1,297 @@
+/* -------------------------------
+   Fonts + Reset
+-------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  text-decoration: none;
+  font-family: "Winky Rough", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* -------------------------------
+   Theme Colors
+-------------------------------- */
+:root {
+  --main-color: #f5b041;   /* Accent (orange) */
+  --second-color: #212f3d; /* Dark navy */
+  --bg-light: #ffffff;
+  --text-light: #212f3d;
+  --bg-dark: #121212;
+  --text-dark: #f1f1f1;
+}
+
+/* -------------------------------
+   Base Styles
+-------------------------------- */
+body {
+  background: var(--bg-light);
+  color: var(--text-light);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+section {
+  padding: 100px 50px;
+}
+
+h1, h2 {
+  font-weight: 700;
+}
+
+/* -------------------------------
+   Navbar
+-------------------------------- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 50px;
+  background: var(--bg-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 1px 4px rgba(146, 161, 176, 0.15);
+}
+
+.logo {
+  text-transform: uppercase;
+  font-size: 1.4rem;
+  color: var(--second-color);
+  font-weight: 700;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+}
+
+.menu li a {
+  padding: 8px 16px;
+  color: var(--second-color);
+  font-weight: 600;
+  transition: 0.3s;
+  border-radius: 6px;
+}
+
+.menu li a:hover {
+  background: var(--main-color);
+  color: #fff;
+}
+
+.toggle, .dark-toggle {
+  font-size: 1.6rem;
+  cursor: pointer;
+  margin-left: 20px;
+  color: var(--second-color);
+  display: none;
+}
+
+.toggle:hover, .dark-toggle:hover {
+  color: var(--main-color);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+}
+
+/* -------------------------------
+   Home Section
+-------------------------------- */
+#home {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.home-text h1 {
+  font-size: 3rem;
+  margin-bottom: 2rem;
+}
+
+.home-text span {
+  color: var(--main-color);
+}
+
+.home-text a {
+  padding: 12px 34px;
+  background: var(--main-color);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.home-text a:hover {
+  background: var(--second-color);
+}
+
+.social {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.social i {
+  font-size: 28px;
+  color: var(--second-color);
+  transition: 0.3s;
+}
+
+.social i:hover {
+  color: var(--main-color);
+}
+
+/* -------------------------------
+   Section Headings
+-------------------------------- */
+.heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.heading h2 {
+  font-size: 2rem;
+  border-bottom: 3px solid var(--second-color);
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+.heading p {
+  margin-top: 0.5rem;
+  color: var(--second-color);
+}
+
+/* -------------------------------
+   About Section
+-------------------------------- */
+.about-text {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-text h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.about-text a {
+  padding: 10px 20px;
+  background: var(--main-color);
+  color: #fff;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.about-text a:hover {
+  background: var(--second-color);
+}
+
+/* -------------------------------
+   Services + Work Boxes
+-------------------------------- */
+.service-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.box {
+  padding: 40px 20px;
+  background: var(--second-color);
+  color: #fff;
+  max-width: 300px;
+  border-radius: 10px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.box h1 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.box:hover {
+  transform: translateY(-10px);
+  background: var(--main-color);
+  color: #000;
+}
+
+/* -------------------------------
+   Responsive
+-------------------------------- */
+@media (max-width: 768px) {
+  .menu {
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    flex-direction: column;
+    width: 100%;
+    background: var(--bg-light);
+    transition: 0.3s;
+    padding: 20px 0;
+  }
+
+  .menu.active {
+    left: 0;
+  }
+
+  .toggle, .dark-toggle {
+    display: block;
+  }
+}
+
+/* -------------------------------
+   Dark Mode
+-------------------------------- */
+body.dark {
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body.dark nav {
+  background: #1f1f1f;
+  box-shadow: 0 1px 4px rgba(255, 255, 255, 0.1);
+}
+
+body.dark .logo,
+body.dark .menu li a,
+body.dark .heading p,
+body.dark .about-text p {
+  color: var(--text-dark);
+}
+
+body.dark .menu li a:hover {
+  background: var(--main-color);
+  color: #000;
+}
+
+body.dark .box {
+  background: #333;
+}
+
+body.dark .box:hover {
+  background: var(--main-color);
+  color: #000;
+}
+
+body.dark .heading h2 {
+  border-bottom: 3px solid var(--text-dark);
+}
